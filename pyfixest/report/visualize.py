@@ -89,8 +89,7 @@ def iplot(
     ----------
     models : Feols, Fepois, Feiv, Feglm, Quantreg, FixestMulti, or list
         A fitted model, a list of fitted models, or the `FixestMulti`
-        result of multiple estimation. GLM and quantile results use the
-        same interface through their fitted-model classes.
+        result of multiple estimation.
     figsize : tuple or None, optional
         Width and height: pixels for lets-plot, inches for matplotlib.
         `None` uses (500, 300) for lets-plot and `(10, 6)` for matplotlib.
@@ -132,9 +131,8 @@ def iplot(
         The renaming is applied after the selection of the coefficients via `keep` and `drop`.
     cat_template: str, optional
         Template to relabel categorical variables. `None` by default, which applies no relabeling.
-        Other options include combinations of `{variable}` and `{value}`, e.g. `{variable}::{value}`
-        to mimic fixest encoding. But `{variable}--{value}` or `{variable}{value}` or just `{value}`
-        are also possible.
+        Other options include combinations of `{variable}` and `{value}`, e.g. `{variable}::{value}`,
+        `{variable}--{value}`, `{variable}{value}` or just `{value}`.
     joint: str or bool, optional
         Whether to plot simultaneous confidence intervals for the coefficients. If `True`, simultaneous confidence intervals
         are plotted. If `False`, "standard" confidence intervals are plotted. If `both`, both are plotted in
@@ -169,17 +167,11 @@ def iplot(
     fig
     ```
 
-    Use `cat_template` to display category values without the variable name:
-
-    ```{python}
-    pf.iplot(fit, cat_template="{value}", plot_backend="matplotlib")
-    ```
-
     See Also
     --------
     [coefplot()](/reference/report.coefplot.qmd) : Plot all or selected coefficients.
     [qplot()](/reference/report.qplot.qmd) : Plot coefficient paths across quantiles.
-    [Fitted results](/reference-guide/fitted-results.qmd) : Inspect and compare model results.
+    [Fitted models](/reference-guide/fitted-models.qmd) : Inspect and compare fitted models.
     """
     models = _post_processing_input_checks(
         models, check_duplicate_model_names=True, rename_models=rename_models
@@ -275,8 +267,7 @@ def coefplot(
     ----------
     models : Feols, Fepois, Feiv, Feglm, Quantreg, FixestMulti, or list
         A fitted model, a list of fitted models, or the `FixestMulti`
-        result of multiple estimation. GLM and quantile results use the
-        same interface through their fitted-model classes.
+        result of multiple estimation.
     figsize : tuple or None, optional
         Width and height: pixels for lets-plot, inches for matplotlib.
         `None` uses (500, 300) for lets-plot and `(10, 6)` for matplotlib.
@@ -358,7 +349,7 @@ def coefplot(
     fig
     ```
 
-    For simultaneous confidence bands, plot one fitted model and set a seed:
+    For simultaneous confidence intervals, plot one fitted model and set a seed:
 
     ```{python}
     pf.coefplot(fit1, joint="both", seed=1234, plot_backend="matplotlib")
@@ -368,7 +359,7 @@ def coefplot(
     --------
     [iplot()](/reference/report.iplot.qmd) : Plot only coefficients created by `i()`.
     [qplot()](/reference/report.qplot.qmd) : Plot coefficient paths across quantiles.
-    [Fitted results](/reference-guide/fitted-results.qmd) : Inspect and compare model results.
+    [Fitted models](/reference-guide/fitted-models.qmd) : Inspect and compare fitted models.
     """
     models = _post_processing_input_checks(
         models, check_duplicate_model_names=True, rename_models=rename_models
@@ -442,9 +433,8 @@ def qplot(
     figsize : tuple or None, optional
         The size of the figure. If `None`, the default size is `(10, 6)`.
     rename_models : dict, optional
-        Mapping of original model names to display names. Currently does not
-        change the panels: the plot pools coefficients by coefficient name.
-        Pass quantiles from a single specification to obtain one curve per panel.
+        Mapping of original model names to display names. Has no effect on
+        the plot.
     ncol : int, optional
         Number of columns of subplots. Default is `None`. Note: cannot be set jointly with nrow argument.
     nrow : int, optional
@@ -574,9 +564,8 @@ def _coefplot_lets_plot(
         A dictionary to relabel the variables. The keys are the original variable names and the values the new names.
     cat_template : str, optional
         Template to relabel categorical variables. None by default, which applies no relabeling.
-        Other options include combinations of "{variable}" and "{value}", e.g. "{variable}::{value}"
-        to mimic fixest encoding. But "{variable}--{value}" or "{variable}{value}" or just "{value}"
-        are also possible.
+        Other options include combinations of "{variable}" and "{value}", e.g. "{variable}::{value}",
+        "{variable}--{value}", "{variable}{value}" or just "{value}".
     ax : None, optional
         Not used. Only for compatibility with the matplotlib backend.
 
@@ -688,9 +677,8 @@ def _coefplot_matplotlib(
         A dictionary to relabel the variables. The keys are the original variable names and the values the new names.
     cat_template : str, optional
         Template to relabel categorical variables. None by default, which applies no relabeling.
-        Other options include combinations of "{variable}" and "{value}", e.g. "{variable}::{value}"
-        to mimic fixest encoding. But "{variable}--{value}" or "{variable}{value}" or just "{value}"
-        are also possible.
+        Other options include combinations of "{variable}" and "{value}", e.g. "{variable}::{value}",
+        "{variable}--{value}", "{variable}{value}" or just "{value}".
     dodge : float, optional
         The amount to dodge each model's points by. Default is 0.1.
     fig_kwargs : dict
@@ -891,8 +879,7 @@ def _get_model_df(
     joint : Optional[Union[str, bool]]
         Whether to plot simultaneous confidence intervals for the coefficients. If `True`, simultaneous confidence intervals
         are plotted. If `False`, "standard" confidence intervals are plotted. If `both`, both are plotted in
-        one figure. Default is `None`, which returns the standard confidence intervals. Note that this option is
-        not available for objects of type `FixestMulti`, i.e. multiple estimation.
+        one figure. Default is `None`, which returns the standard confidence intervals.
     seed : int, optional
         The seed for the random number generator. Default is `None`. Only used when `joint` is `True` or `both`.
     rename_models : dict, optional
